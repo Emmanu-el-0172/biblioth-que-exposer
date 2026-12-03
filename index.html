@@ -1,100 +1,94 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bibliothèque PDF</title>
+    <title>AS-Bibliothèque</title>
+    
 
-    <style>
-        body{
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-
-        h1{
-            text-align: center;
-            color: #0056b3;
-        }
-
-        .pdf-container{
-            max-width: 800px;
-            margin: auto;
-        }
-
-        .pdf-card{
-            background: white;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .btn{
-            background: #ffd700;
-            color: #000;
-            padding: 10px 15px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-        }
-
-        .btn:hover{
-            background: #ffc107;
-        }
-        .sombre{
-            background-color: #272727;
-            color:green;
-        }
-    </style>
+<style>
+:root{--blue:#1f2bff;--navy:#10166b;--red:#e63946;--yell:#ffd700;--paper:#f4f6ff;--ink:#1a1d3a;--muted:#5b607d;--r:18px}
+/* ------en tête------------ */
+*{box-sizing:border-box;
+    margin:0;
+    padding:0
+}
+header{
+    display: flex;
+    justify-content:space-between;
+    background-color: var(--blue);
+    align-items:center;
+    padding: 20px 0;
+}
+/* -------navigation--------------- */jjko
+nav{
+    display: flex;
+    gap : 40px;
+    list-style: none; 
+        
+}
+nav a{
+    text-decoration: none;
+    position: relative;
+    color: var(--paper);
+    font-size: 500;
+    padding: 4px 0;
+    
+}
+/* .accueil{
+    color: var(--paper);
+    position: relative;
+    min-height:100vh;
+    align-items:center;
+    gap:40px;
+    padding:120px 5vw 70px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    color:#fff;
+    overflow:hidden;
+    background-image: url(https:/encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkScGx00I1hHVEzHTzgER_ZC3cnG5Nu7_q74IMHxO_Yw&s=10);
+} */
+</style>
 </head>
 <body>
-    <button id="theme">Changer de thème</button>
-    <h1>📚 Bibliothèque des Exposés</h1>
-
-    <div class="pdf-container" id="pdfList"></div>
-
-    <script>
-        const boutonTheme = document.getElementById("theme");
-        boutonTheme.addEventListener("click", function(){
-            document.body.classList.toggle("sombre");
-        });
-        const stokExposer = [
-            {
-                titre: "Changement Climatique",
-                auteur: "John Doe",
-                fichier: "pdf/changement_climatique.pdf"
-            },
-            {
-                titre: "Intégration Économique UEMOA",
-                auteur: "Jane Smith",
-                fichier: "pdf/uemoa.pdf"
-            },
-            {
-                titre: "Analyses de Malthus et Marx",
-                auteur: "Marie Curie",
-                fichier: "pdf/malthus_marx.pdf"
-            }
-        ];
-
-        const liste = document.getElementById("pdfList");
-
-        stokExposer.forEach(exposer => {
-            liste.innerHTML += `
-                <div class="pdf-card">
-                    <h3>${exposer.titre}</h3>
-                    <p>Auteur: ${exposer.auteur}</p>
-                    <a href="${exposer.fichier}" download class="btn">
-                        Télécharger
-                    </a>
-                </div>
-            `;
-        });
-    </script>
-
+    <header>
+        <a href="index.html" style="text-decoration: none; color:white;"><strong style="color: black; font-size: 1.5em;"><span class="A" style="color: var(--red);">A</span>s-Biblio</strong></a>
+        <input type="text" placeholder="l'importance de l'Ia en Afrique...   &#128269;" style="width:215px; border-radius: 6px; padding:7px;" >
+        <nav class="menu">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="bibliotheque.html">Bibliothėque</a></li>
+            <li><a href="depos.html">Dépôts</a></li>
+        </nav>
+        
+       <a id="btn-theme" class="theme" style="font-size: 20px;">&#127770;</a>
+    </header>
+    <main>
+        <section class="accueil">
+            <div class="accueil-txt">
+                <h1>
+                    <span class="t1">Ta</span>
+                    <span class="t1">bibliothèque</span>
+                    <span class="t1">d'exposés,</span>
+                    <span class="t1">boostée</span>
+                    <span class="t2">par</span>
+                    <span class="t2">l'IA</span>
+                </h1>
+                <p class="descrip">Consulte les meilleurs travaux des étudiants de Pigier, dépose les tiens, et prépare tes prochains exposés avec un assistant qui t'aide à structurer et à rédiger.</p>
+            </div>
+            <div class="cta">
+                <a href="bibliotheque.html">Explorer la bibliothèque</a>
+                <a href="#assistant" class="btn-asistEquiv">Essayer l'assistant IA</a>
+            </div>
+            <div class="accueil-visual">
+                <img class="image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJetRZGeGkgeLLDvjwUQAf201Ui0uo8uI-ypfj2fbLqQ&s=10" oonerror="this.onerror=null;this.src='images/hero.svg';this.className='hero-img';this.parentNode.classList.add('fallback')" >     
+                <!-- <span class="anime1">✓ Plan généré en 3 secondes</span>
+                <span class="anime2">🤖 As-Biblio IA</span> -->
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p><small>&copy; 2026 As-Biblio | tous droits reservé. Développé avec &#129293; par Loïs Assemian &#128187;</small></p>
+    </footer>
+    <script src="JS/script.js"></script>
 </body>
 </html>
